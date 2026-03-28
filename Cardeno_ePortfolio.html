@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John Ray Cardeno — E-Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --bg2: #12151c;
+    --bg3: #1a1e29;
+    --card: #1e2330;
+    --border: #2a2f40;
+    --amber: #f5a623;
+    --amber-dim: #c07a10;
+    --cyan: #4ecdc4;
+    --text: #e8e6e0;
+    --text-dim: #8a8f9e;
+    --text-muted: #55596a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(13, 15, 20, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--amber);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  nav ul a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--amber); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 6rem;
+  }
+
+  .hero-left { display: flex; flex-direction: column; justify-content: center; }
+
+  .hero-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--amber);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--amber);
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(4rem, 8vw, 7rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+
+  h1 span { color: var(--amber); }
+
+  .hero-bio {
+    font-size: 1rem;
+    color: var(--text-dim);
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--amber);
+    color: #0d0f14;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+    font-weight: 500;
+  }
+
+  .btn-primary:hover { background: #ffc144; transform: translateY(-1px); }
+
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+
+  .btn-outline:hover { border-color: var(--amber); color: var(--amber); transform: translateY(-1px); }
+
+  .hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-card {
+    width: 320px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    position: relative;
+  }
+
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 3rem; height: 3rem;
+    border-top: 2px solid var(--amber);
+    border-left: 2px solid var(--amber);
+  }
+
+  .hero-card::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; right: -1px;
+    width: 3rem; height: 3rem;
+    border-bottom: 2px solid var(--amber);
+    border-right: 2px solid var(--amber);
+  }
+
+  .hero-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--amber) 0%, var(--cyan) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2rem;
+    color: var(--bg);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+
+  .hero-card p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--amber);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+
+  .stat-item { }
+  .stat-val {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.6rem;
+    color: var(--amber);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.2rem;
+  }
+
+  .hero-bg-lines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-bg-lines::before {
+    content: '';
+    position: absolute;
+    right: -10%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50vw;
+    height: 50vw;
+    border: 1px solid rgba(245, 166, 35, 0.06);
+    border-radius: 50%;
+  }
+
+  .hero-bg-lines::after {
+    content: '';
+    position: absolute;
+    right: -20%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 70vw;
+    height: 70vw;
+    border: 1px solid rgba(245, 166, 35, 0.04);
+    border-radius: 50%;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 6rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--amber);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--amber);
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--amber);
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--text-dim);
+    font-size: 1rem;
+    line-height: 1.9;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-text p strong { color: var(--text); font-weight: 500; }
+
+  .about-links {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .about-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .about-link:hover { color: var(--amber); }
+
+  .about-link .icon {
+    width: 32px;
+    height: 32px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .skills-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+  }
+
+  .skills-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--amber), transparent);
+  }
+
+  .skills-box h4 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--amber);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .skill-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .skill-tag:hover { border-color: var(--amber); color: var(--amber); }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--bg); }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6rem;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--amber), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 2rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.4rem;
+    top: 0.55rem;
+    width: 8px;
+    height: 8px;
+    background: var(--amber);
+    border: 2px solid var(--bg);
+    border-radius: 50%;
+  }
+
+  .timeline-period {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--amber);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-item h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-org {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .timeline-item ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .timeline-item li {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .timeline-item li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--amber);
+    font-size: 0.75rem;
+    top: 0.05em;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    transition: border-color 0.25s, transform 0.25s;
+    overflow: hidden;
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--amber);
+    transition: width 0.3s ease;
+  }
+
+  .project-card:hover { border-color: rgba(245,166,35,0.3); transform: translateY(-3px); }
+  .project-card:hover::after { width: 100%; }
+
+  .project-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3rem;
+    color: rgba(245,166,35,0.08);
+    line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-badge {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--amber);
+    border: 1px solid rgba(245,166,35,0.3);
+    padding: 0.2rem 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .project-card p {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .project-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.5rem;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--bg); }
+
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2.5rem 3rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 3rem;
+    position: relative;
+    max-width: 800px;
+  }
+
+  .edu-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(to bottom, var(--amber), transparent);
+  }
+
+  .edu-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, rgba(245,166,35,0.2), rgba(78,205,196,0.1));
+    border: 1px solid rgba(245,166,35,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    border-radius: 4px;
+  }
+
+  .edu-info h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+
+  .edu-info p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--amber);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .edu-info span {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .ach-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    max-width: 800px;
+  }
+
+  .ach-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.75rem;
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+
+  .ach-card:hover { border-color: rgba(245,166,35,0.35); }
+
+  .ach-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .ach-card h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+
+  .ach-card p {
+    font-size: 0.83rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* ── REFERENCES ── */
+  #references { background: var(--bg); }
+
+  .ref-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .ref-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ref-card::before {
+    content: '"';
+    position: absolute;
+    top: -0.5rem;
+    right: 1rem;
+    font-family: 'DM Serif Display', serif;
+    font-size: 6rem;
+    color: rgba(245,166,35,0.06);
+    line-height: 1;
+  }
+
+  .ref-quote {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  .ref-person {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .ref-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--amber);
+    flex-shrink: 0;
+  }
+
+  .ref-name {
+    font-size: 0.85rem;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .ref-role {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .ref-placeholder {
+    border: 1px dashed var(--border);
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .ref-placeholder .ph-icon {
+    font-size: 1.5rem;
+    opacity: 0.4;
+  }
+
+  .ref-placeholder p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── CONTACT / FOOTER ── */
+  #contact {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 5rem 4rem;
+    text-align: center;
+  }
+
+  #contact .section-label { justify-content: center; }
+  #contact .section-label::before { display: none; }
+
+  .contact-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(3rem, 6vw, 5rem);
+    color: var(--text);
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+
+  .contact-title span { color: var(--amber); }
+
+  .contact-sub {
+    font-size: 1rem;
+    color: var(--text-dim);
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 4rem;
+  }
+
+  footer {
+    padding: 1.5rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg);
+  }
+
+  footer p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0;
+  }
+
+  /* ── FADE-IN ANIMATION ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESUME SECTION ── */
+  #resume { background: var(--bg); }
+
+  .resume-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    max-width: 700px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .resume-block::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--amber), var(--cyan), transparent);
+  }
+
+  .resume-meta {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .resume-meta-item { }
+
+  .resume-meta-item .label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.2rem;
+  }
+
+  .resume-meta-item .value {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    nav ul { gap: 1.5rem; }
+    #hero { padding: 0 2rem; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    section { padding: 4rem 2rem; }
+    .about-grid, .projects-grid, .ref-grid { grid-template-columns: 1fr; }
+    .ach-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">JRC / Portfolio</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#references">References</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-grid">
+    <div class="hero-left fade-up">
+      <div class="hero-tag">Computer Engineer · Builder · Leader</div>
+      <h1>John Ray<br><span>Cardeno</span></h1>
+      <p class="hero-bio">
+        BS Computer Engineering student at <strong>De La Salle University</strong>, with a Minor in Corporate Financial Management. I build systems end-to-end — from embedded firmware on ESP32 hardware to locally-running AI architectures — and lead the teams that ship them.
+      </p>
+      <div class="hero-ctas">
+        <a href="https://linkedin.com/in/johnraycardeno/" target="_blank" class="btn-primary">LinkedIn Profile ↗</a>
+        <a href="#resume" class="btn-outline">View Résumé</a>
+      </div>
+    </div>
+    <div class="hero-right fade-up">
+      <div class="hero-card">
+        <div class="hero-avatar">JRC</div>
+        <h3>John Ray Cardeno</h3>
+        <p>BS CpE · DLSU Manila</p>
+        <div style="font-size:0.82rem; color:var(--text-dim); line-height:1.6;">
+          Cardenojohnr@gmail.com<br>
+          09956789602<br>
+          Quezon City, Philippines
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-val">4+</div>
+            <div class="stat-label">Leadership Roles</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val">2×</div>
+            <div class="stat-label">Hackathon Awards</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val">6+</div>
+            <div class="stat-label">Major Projects</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val">CFM</div>
+            <div class="stat-label">Minor · Finance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="section-label">Self Introduction</div>
+    <h2 class="section-title">Who I <em>Am</em></h2>
+    <div class="about-grid">
+      <div class="about-text fade-up">
+        <p>
+          I'm a <strong>Computer Engineering student at De La Salle University</strong>, pursuing a Minor in Corporate Financial Management. My work sits at the crossroads of hardware and software — I design systems, write the firmware, train the models, and lead the teams that bring it all together.
+        </p>
+        <p>
+          Outside of coursework, I spend my time building ambitious personal projects: a <strong>locally-running multi-lobe AI system</strong> (Legend-18) using LoRA-adapted language models, an ESP32-based <strong>LoRa mesh network</strong> with SDN-controlled routing, and various embedded systems that blend real-time control with intelligent processing.
+        </p>
+        <p>
+          I've held executive roles in student government and campus organizations, where I turned operational inefficiencies into measurable improvements — a <strong>30% increase in ops efficiency</strong> as EVP, and a <strong>40% improvement in document processing</strong> at the college government level. I believe great engineering and strong leadership go hand in hand.
+        </p>
+        <p>
+          My goal is to build products that matter — robust, intelligent, and grounded in both technical depth and business sense.
+        </p>
+        <div class="about-links">
+          <a href="https://linkedin.com/in/johnraycardeno/" target="_blank" class="about-link">
+            <span class="icon">in</span>
+            linkedin.com/in/johnraycardeno
+          </a>
+          <a href="mailto:Cardenojohnr@gmail.com" class="about-link">
+            <span class="icon">@</span>
+            Cardenojohnr@gmail.com
+          </a>
+          <a href="tel:09956789602" class="about-link">
+            <span class="icon">☎</span>
+            09956789602
+          </a>
+        </div>
+      </div>
+      <div class="fade-up">
+        <div class="skills-box">
+          <h4>Technical Skills</h4>
+          <div class="skills-list">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">C / C++</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">Firebase</span>
+            <span class="skill-tag">Linux</span>
+            <span class="skill-tag">ESP32</span>
+            <span class="skill-tag">LoRa / SX1276</span>
+            <span class="skill-tag">PyTorch / HuggingFace</span>
+            <span class="skill-tag">ChromaDB</span>
+            <span class="skill-tag">React / HTML/CSS</span>
+            <span class="skill-tag">Tkinter</span>
+          </div>
+        </div>
+        <div class="skills-box" style="margin-top:1rem;">
+          <h4>Leadership &amp; Management</h4>
+          <div class="skills-list">
+            <span class="skill-tag">Project Management</span>
+            <span class="skill-tag">Operations</span>
+            <span class="skill-tag">Financial Management</span>
+            <span class="skill-tag">Team Leadership</span>
+            <span class="skill-tag">Documentation</span>
+            <span class="skill-tag">Process Improvement</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-wrap">
+    <div class="section-label">Career Timeline</div>
+    <h2 class="section-title">Work &amp; <em>Volunteer</em> Experience</h2>
+    <div class="timeline">
+
+      <div class="timeline-item fade-up">
+        <div class="timeline-period">Sep 2024 – Aug 2025</div>
+        <h3>Executive Vice President of Operations</h3>
+        <div class="timeline-org">ACCESS · Manila</div>
+        <ul>
+          <li>Led the operations branch, achieving a <strong>30% increase in operations efficiency</strong> through systematic process improvements.</li>
+          <li>Streamlined communications across 3 subcommittees under the operations branch, improving cross-team coordination.</li>
+          <li>Handled all term-end requirements, ensuring <strong>100% of documents were properly filed</strong> and submitted ahead of deadline.</li>
+          <li>Identified operational inefficiencies and implemented targeted process improvements organization-wide.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item fade-up">
+        <div class="timeline-period">Jan 2024 – Sep 2024</div>
+        <h3>Vice Director for Documentation and Finance</h3>
+        <div class="timeline-org">Engineering College Government · Manila</div>
+        <ul>
+          <li>Led college government finances, resulting in a <strong>15% increase in processing speed</strong>.</li>
+          <li>Managed document workflows, achieving a <strong>40% improvement in document processing</strong>.</li>
+          <li>Oversaw project timelines and deliverables, ensuring successful completion across all major objectives.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item fade-up">
+        <div class="timeline-period">Jan 2024 – Sep 2024</div>
+        <h3>Director of Operations and Logistics</h3>
+        <div class="timeline-org">77th ENG · Manila</div>
+        <ul>
+          <li>Streamlined operational processes to enhance efficiency and reduce turnaround times for batch activities.</li>
+          <li>Implemented standard operating procedures to improve team productivity and workflow consistency.</li>
+          <li>Managed all activity documents, ensuring all batch government projects proceeded on schedule.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item fade-up">
+        <div class="timeline-period">Jan 2023 – Jan 2024</div>
+        <h3>Vice President</h3>
+        <div class="timeline-org">77th ENG · Manila</div>
+        <ul>
+          <li>Managed Operations, Logistics, Finance, and Human Resources of the batch government.</li>
+          <li>Ensured <strong>100% compliance</strong> on all term-end requirements, submitted ahead of deadlines.</li>
+          <li>Led cross-functional teams to drive operational strategies and enhance project execution.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="section-label">Academic &amp; Personal Work Samples</div>
+    <h2 class="section-title">Featured <em>Projects</em></h2>
+    <div class="projects-grid">
+
+      <div class="project-card fade-up">
+        <div class="project-num">01</div>
+        <div class="project-badge">AI Systems · Personal</div>
+        <h3>Legend-18 — Multi-Lobe Cognitive AI</h3>
+        <p>A locally-running AI architecture featuring a dual-model routing system (Gemma 3 1B + DeepSeek 6.7B), LoRA adapters for domain-specialization, ChromaDB memory deduplication, and a collaborative multi-agent debug loop. Runs on an RTX 4060 under WSL.</p>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">PyTorch</span>
+          <span class="project-tag">HuggingFace</span>
+          <span class="project-tag">ChromaDB</span>
+          <span class="project-tag">LoRA / PEFT</span>
+          <span class="project-tag">Linux / WSL</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-num">02</div>
+        <div class="project-badge">Embedded Systems · Thesis</div>
+        <h3>LoRa Mesh Network — ESP32 SDN System</h3>
+        <p>An ESP32-S3-based LoRa mesh network with GPS tracking, ESP32-CAM integration, and a software-defined networking layer. Routing via Dijkstra's algorithm on a NetworkX graph, composite ETX+SNR link cost metric, and a real-time Tkinter GUI controller.</p>
+        <div class="project-tags">
+          <span class="project-tag">C / ESP-IDF</span>
+          <span class="project-tag">LoRa SX1276</span>
+          <span class="project-tag">Python</span>
+          <span class="project-tag">NetworkX</span>
+          <span class="project-tag">Tkinter</span>
+          <span class="project-tag">GPS</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-num">03</div>
+        <div class="project-badge">FinTech · Hackathon</div>
+        <h3>PURSE — Financial System for PWD Individuals</h3>
+        <p>Collaborated in developing a financial accessibility platform for persons with disabilities. Implemented efficient data storage solutions and contributed to core system design. Recognized at the BSP YFI Hackathon.</p>
+        <div class="project-tags">
+          <span class="project-tag">Firebase</span>
+          <span class="project-tag">JavaScript</span>
+          <span class="project-tag">System Design</span>
+          <span class="project-tag">Accessibility</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-num">04</div>
+        <div class="project-badge">Full-Stack · Academic</div>
+        <h3>CasaArko Website</h3>
+        <p>Led development as both project manager and full-stack developer. Translated Figma designs into fully functional web pages, integrated the database layer, and ensured on-time delivery under project constraints.</p>
+        <div class="project-tags">
+          <span class="project-tag">HTML / CSS / JS</span>
+          <span class="project-tag">SQL</span>
+          <span class="project-tag">Firebase</span>
+          <span class="project-tag">Figma</span>
+          <span class="project-tag">Project Management</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-num">05</div>
+        <div class="project-badge">SysAdmin · Personal</div>
+        <h3>ArcHive — Activity Recording Application</h3>
+        <p>Contributed Linux system development expertise to ArcHive, an application that records and summarizes user activities for administrative review. Focused on system-level data capture and efficient storage pipelines.</p>
+        <div class="project-tags">
+          <span class="project-tag">Linux</span>
+          <span class="project-tag">Python</span>
+          <span class="project-tag">System Design</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-num">06</div>
+        <div class="project-badge">AI Strategy · Competition</div>
+        <h3>KPMG Academic Innovation Challenge</h3>
+        <p>Collaborated with a team on an academic challenge applying expertise in AI agent architecture — designing mind maps and process flows for multi-agent AI systems under competitive conditions.</p>
+        <div class="project-tags">
+          <span class="project-tag">AI Agents</span>
+          <span class="project-tag">Process Design</span>
+          <span class="project-tag">Mind Mapping</span>
+          <span class="project-tag">Strategy</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-wrap">
+    <div class="section-label">Academic Background</div>
+    <h2 class="section-title">Education &amp; <em>Training</em></h2>
+    <div class="edu-card fade-up">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-info">
+        <h3>De La Salle University</h3>
+        <p>Manila, Philippines</p>
+        <span><strong style="color:var(--text)">BS Computer Engineering</strong></span>
+        <span>Minor in Corporate Financial Management</span>
+        <span style="color:var(--text-muted); font-size:0.8rem; font-family:'IBM Plex Mono',monospace; margin-top:0.5rem;">Relevant focus: Embedded Systems · AI/ML · Networking · Engineering Economics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-wrap">
+    <div class="section-label">Recognition</div>
+    <h2 class="section-title">Awards &amp; <em>Achievements</em></h2>
+    <div class="ach-grid">
+      <div class="ach-card fade-up">
+        <div class="ach-icon">🥈</div>
+        <div>
+          <h4>2nd Place — BSP YFI Hackathon</h4>
+          <p>Awarded 2nd place for the PURSE financial accessibility platform, developed for persons with disabilities. Recognized by the Bangko Sentral ng Pilipinas.</p>
+        </div>
+      </div>
+      <div class="ach-card fade-up">
+        <div class="ach-icon">🏆</div>
+        <div>
+          <h4>DLSU ResCon 2025</h4>
+          <p>Presented research and project work at De La Salle University's research conference, showcasing outcomes from academic and engineering projects.</p>
+        </div>
+      </div>
+      <div class="ach-card fade-up">
+        <div class="ach-icon">⚡</div>
+        <div>
+          <h4>KPMG Academic Innovation Challenge</h4>
+          <p>Competed in this prestigious national academic challenge, applying strategic AI design and process architecture skills in a team environment.</p>
+        </div>
+      </div>
+      <div class="ach-card fade-up">
+        <div class="ach-icon">🎯</div>
+        <div>
+          <h4>100% Compliance Record</h4>
+          <p>Maintained a perfect compliance record across two consecutive executive leadership terms, ensuring all organizational requirements were met ahead of deadlines.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="section-wrap">
+    <div class="section-label">Curriculum Vitae</div>
+    <h2 class="section-title">My <em>Résumé</em></h2>
+    <div class="resume-block fade-up">
+      <div style="display:flex; align-items:center; gap:1rem;">
+        <div style="font-size:2.5rem;">📄</div>
+        <div>
+          <div style="font-family:'DM Serif Display',serif; font-size:1.15rem; color:var(--text);">John Ray Cardeno — Curriculum Vitae</div>
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:0.68rem; color:var(--amber); text-transform:uppercase; letter-spacing:0.1em; margin-top:0.2rem;">BS Computer Engineering · DLSU Manila</div>
+        </div>
+      </div>
+      <div class="resume-meta">
+        <div class="resume-meta-item">
+          <div class="label">Degree</div>
+          <div class="value">BS Computer Engineering</div>
+        </div>
+        <div class="resume-meta-item">
+          <div class="label">Minor</div>
+          <div class="value">Corporate Financial Management</div>
+        </div>
+        <div class="resume-meta-item">
+          <div class="label">Experience</div>
+          <div class="value">4 Leadership Roles</div>
+        </div>
+      </div>
+      <div style="font-size:0.85rem; color:var(--text-dim); line-height:1.7;">
+        Full résumé covering experience at ACCESS, Engineering College Government, and 77th ENG batch government, plus project portfolio and technical skill set.
+      </div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="mailto:Cardenojohnr@gmail.com?subject=Resume Request" class="btn-primary" style="font-size:0.72rem;">Request Full CV</a>
+        <a href="https://linkedin.com/in/johnraycardeno/" target="_blank" class="btn-outline" style="font-size:0.72rem;">View LinkedIn Profile ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section id="references">
+  <div class="section-wrap">
+    <div class="section-label">Recommendations &amp; References</div>
+    <h2 class="section-title">What <em>Others</em> Say</h2>
+    <div class="ref-grid">
+
+      <!-- Placeholder slots for future testimonials -->
+      <div class="ref-card ref-placeholder fade-up">
+        <div class="ph-icon">💬</div>
+        <p>Letter of Recommendation</p>
+        <p style="font-size:0.6rem; margin-top:0.3rem; color:var(--border);">To be added</p>
+      </div>
+
+      <div class="ref-card ref-placeholder fade-up">
+        <div class="ph-icon">💬</div>
+        <p>Testimonial / Reference</p>
+        <p style="font-size:0.6rem; margin-top:0.3rem; color:var(--border);">To be added</p>
+      </div>
+
+      <div class="ref-card ref-placeholder fade-up">
+        <div class="ph-icon">💬</div>
+        <p>Professional Reference</p>
+        <p style="font-size:0.6rem; margin-top:0.3rem; color:var(--border);">To be added</p>
+      </div>
+
+    </div>
+
+    <div style="margin-top:2rem; padding:1.5rem 2rem; border:1px solid var(--border); max-width:600px; background:var(--card); display:flex; gap:1rem; align-items:flex-start;" class="fade-up">
+      <div style="font-size:1.25rem; flex-shrink:0;">ℹ️</div>
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:0.68rem; color:var(--amber); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.5rem;">References Available Upon Request</div>
+        <div style="font-size:0.85rem; color:var(--text-dim); line-height:1.6;">Professional and academic references — including faculty advisers and organization supervisors — are available upon request. Please reach out via email or LinkedIn.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap" style="display:flex; flex-direction:column; align-items:center;">
+    <div class="section-label">Get In Touch</div>
+    <div class="contact-title">Let's <span>Connect</span></div>
+    <p class="contact-sub">Open to internships, research collaborations, and interesting engineering challenges.</p>
+    <div class="contact-links">
+      <a href="mailto:Cardenojohnr@gmail.com" class="btn-primary">Send an Email</a>
+      <a href="https://linkedin.com/in/johnraycardeno/" target="_blank" class="btn-outline">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 John Ray Cardeno · BS Computer Engineering · DLSU Manila</p>
+  <p>Cardenojohnr@gmail.com · 09956789602</p>
+</footer>
+
+<script>
+  // Intersection Observer for fade-up animations
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        // stagger siblings
+        const siblings = e.target.parentElement.querySelectorAll('.fade-up');
+        let delay = 0;
+        siblings.forEach((sib, idx) => {
+          if (sib === e.target) delay = idx * 80;
+        });
+        setTimeout(() => e.target.classList.add('visible'), delay);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  // Nav active highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav ul a');
+
+  const sObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.style.color = '');
+        const active = document.querySelector(`nav ul a[href="#${e.target.id}"]`);
+        if (active) active.style.color = 'var(--amber)';
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => sObs.observe(s));
+</script>
+</body>
+</html>
